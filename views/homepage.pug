@@ -1,0 +1,32 @@
+
+doctype html
+html(lang="en")
+    head
+        title= title
+        meta(name="viewport" content="width=device-width, initial-scale=1")
+        link(rel="stylesheet" href="/css/style.css")
+    body
+        h1 HubSpot Contacts
+
+        p
+            a(href="/update-cobj") Add to this table
+
+        if data && data.length
+            table
+                thead
+                    tr
+                        th First Name
+                        th Last Name
+                        th Email
+                        th Technology
+                        th Project Status
+                tbody
+                    each contact in data
+                        tr
+                            td= contact.properties.firstname || ''
+                            td= contact.properties.lastname || ''
+                            td= contact.properties.email || ''
+                            td= contact.properties.technology || ''
+                            td= contact.properties.project_status || ''
+        else
+            p No contacts found.

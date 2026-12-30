@@ -1,0 +1,34 @@
+
+doctype html
+html(lang="en")
+    head
+        title= title
+        meta(name="viewport" content="width=device-width, initial-scale=1")
+        link(rel="stylesheet" href="/css/style.css")
+    body
+        h1 Add a HubSpot Contact
+
+        p
+            a(href="/") Return to the homepage
+
+        .form-wrapper
+            if error
+                p.error= error
+
+            form(action="/update-cobj" method="POST")
+                label(for="firstname") First Name
+                input#firstname(type="text" name="firstname" required value=formData && formData.firstname)
+
+                label(for="lastname") Last Name
+                input#lastname(type="text" name="lastname" required value=formData && formData.lastname)
+
+                label(for="email") Email
+                input#email(type="email" name="email" required value=formData && formData.email)
+
+                label(for="technology") Technology
+                input#technology(type="text" name="technology" required value=formData && formData.technology)
+
+                label(for="project_status") Project Status
+                input#project_status(type="text" name="project_status" required value=formData && formData.project_status)
+
+                input(type="submit" value="Create Contact")
